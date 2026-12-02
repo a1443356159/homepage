@@ -48,3 +48,15 @@ body {
 .prose-content table { @apply block max-w-full overflow-x-auto my-4 text-sm; }
 .prose-content th, .prose-content td { @apply border border-slate-200 px-3 py-2; }
 .prose-content { overflow-wrap: anywhere; }
+
+/* Archived contest notes retain the original static MathML and MathJax SVG. */
+.acm-archive math { overflow-wrap: normal; }
+.acm-archive math[display="block"], .acm-formula-display {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  text-align: center;
+  margin-block: 1rem;
+}
+.acm-formula svg, .acm-formula-display svg { display: inline-block; }
+.acm-archive pre { tab-size: 4; }

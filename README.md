@@ -55,6 +55,17 @@ locally in the visitor's browser.
 
 Run `npm run build` to validate content before pushing to the deployment branch.
 
+## ACM training log archive
+
+The `src/content/posts/acm/` entries import the published article bodies from
+[ACM训练日志](https://github.com/a1443356159/a1443356159.github.io/tree/2444dfe38bcf401c726bf611bf3177a23f14659e)
+as notes in the 算法竞赛 category. They retain the original dates, tags, heading
+anchors, and source links. The article HTML contains only static content;
+the original Hexo theme and JavaScript are not part of the homepage. Images
+served by the homepage are under `public/images/acm/`; two larger original
+images are still served by the original Luogu image host.
+The original site and its URLs are unchanged.
+
 ## Diary
 
 Copy `src/content/journal/first-entry.md` to start a new entry. Give it a unique

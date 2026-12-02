@@ -65,6 +65,13 @@ const posts = defineCollection({
     updated: z.coerce.date().optional(),
     category: z.string().trim().min(1).default('Uncategorized'),
     tags: z.array(z.string()).default([]),
+    sourceUrl: z.string().url().optional(),
+    archiveHeadings: z.array(z.object({
+      depth: z.number().int(),
+      slug: z.string(),
+      text: z.string(),
+    })).optional(),
+    searchText: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });

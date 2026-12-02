@@ -23,7 +23,8 @@ const { Content, headings } = await render(post);
   description={post.data.description}
   category={post.data.category}
   updated={post.data.updated}
-  headings={headings}
+  headings={post.data.archiveHeadings ?? headings}
+  sourceUrl={post.data.sourceUrl}
 >
   <Content />
 </BlogLayout>
