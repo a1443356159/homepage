@@ -4,6 +4,7 @@ interface Props {
   description: string;
   tags?: string[];
   image?: string;
+  venue?: string;
   links?: {
     paper?: string;
     code?: string;
@@ -12,7 +13,7 @@ interface Props {
   href?: string;
 }
 
-const { title, description, tags = [], image, links = {}, href } = Astro.props;
+const { title, description, tags = [], image, venue, links = {}, href } = Astro.props;
 ---
 
 <article class="border border-slate-200 rounded-lg p-5 hover:border-indigo-300">
@@ -22,6 +23,7 @@ const { title, description, tags = [], image, links = {}, href } = Astro.props;
   <h3 class="text-lg font-semibold text-slate-900">
     {href ? <a href={href} class="hover:text-indigo-600">{title}</a> : title}
   </h3>
+  {venue && <p class="mt-1 text-sm font-medium text-indigo-700">{venue}</p>}
   <p class="mt-2 text-sm text-slate-600 leading-relaxed">{description}</p>
   {tags.length > 0 && (
     <ul class="mt-3 flex flex-wrap gap-2">

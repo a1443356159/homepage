@@ -7,7 +7,7 @@ featured: true
 tags: ["Flow Matching", "DiT", "Inference-Time Compute"]
 image: "/images/looped-flow-matching/teaser_qualitative_efficiency.png"
 page: "/projects/looped-flow-matching"
-venue: "arXiv:2608.29160 [cs.CV], 2026"
+venue: "Accepted at AAAI 2027"
 arxiv: "https://arxiv.org/abs/2608.29160"
 authors:
   - name: "Yuanyi Yan"

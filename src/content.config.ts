@@ -47,7 +47,7 @@ const publications = defineCollection({
     title: z.string(),
     authors: z.string(),
     venue: z.string(),
-    status: z.enum(['published', 'preprint', 'in-preparation']).default('in-preparation'),
+    status: z.enum(['accepted', 'published', 'preprint', 'in-preparation']).default('in-preparation'),
     date: z.coerce.date(),
     paper: z.string().optional(),
     arxiv: z.string().optional(),

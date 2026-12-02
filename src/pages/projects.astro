@@ -25,6 +25,7 @@ const projects = (await getCollection('projects'))
         description={project.data.description}
         tags={project.data.tags}
         image={project.data.image}
+        venue={project.data.venue}
         links={{ paper: project.data.paper, code: project.data.code, demo: project.data.demo }}
         href={project.data.page ?? `/projects/${project.id}`}
       />

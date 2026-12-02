@@ -1,8 +1,8 @@
 ---
 title: "Training-Free Hidden-State Refinement for Flow-Matching Image Generators"
 authors: "Yuanyi Yan, Xinzhe Rao, Canyu Shen, Yang Chen, Yunlu Chen, Meng Tang, Teng Long, Vincent Tao Hu"
-venue: "arXiv preprint arXiv:2608.29160"
-status: "preprint"
+venue: "Accepted at AAAI 2027"
+status: "accepted"
 date: 2026-08-29
 paper: "https://arxiv.org/pdf/2608.29160"
 arxiv: "https://arxiv.org/abs/2608.29160"
