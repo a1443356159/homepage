@@ -1,4 +1,5 @@
 ---
+const { showAnalyticsNotice = false } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
@@ -10,4 +11,9 @@ const year = new Date().getFullYear();
       <a href="mailto:yyysaiko@gmail.com" class="hover:text-indigo-600">Email</a>
     </div>
   </div>
+  {showAnalyticsNotice && (
+    <p class="mx-auto max-w-4xl px-4 pb-6 text-xs text-slate-500">
+      Site analytics counts page views and approximate country or region. No analytics cookies or full IP addresses are stored. Browser Do Not Track and Global Privacy Control are respected.
+    </p>
+  )}
 </footer>

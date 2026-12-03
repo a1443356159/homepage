@@ -13,6 +13,7 @@ const {
   description = 'Yuanyi Yan — undergraduate student at Huazhong University of Science and Technology, working on generative models, flow matching, embodied AI, and AI systems.',
 } = Astro.props;
 
+const analyticsEnabled = process.env.SITE_ANALYTICS_ENABLED === '1' && process.env.VERCEL_ENV === 'production';
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
 const ogImage = new URL('/favicon.svg', Astro.site ?? Astro.url.origin);
 
@@ -60,6 +61,23 @@ const personJsonLd = {
     <main class="flex-1 mx-auto w-full max-w-4xl px-4 py-10">
       <slot />
     </main>
-    <Footer />
+    <Footer showAnalyticsNotice={analyticsEnabled} />
+    {analyticsEnabled && (
+      <script is:inline>
+        if (location.origin === 'https://yuanyiyan.com' &&
+            navigator.doNotTrack !== '1' && navigator.globalPrivacyControl !== true) {
+          const recordVisit = () => {
+            if (document.prerendering) {
+              document.addEventListener('prerenderingchange', recordVisit, { once: true });
+              return;
+            }
+            fetch('/api/site-visit', {
+              method: 'POST', body: 'view', credentials: 'omit', referrerPolicy: 'origin', keepalive: true
+            }).catch(() => {});
+          };
+          recordVisit();
+        }
+      </script>
+    )}
   </body>
 </html>

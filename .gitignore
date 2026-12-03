@@ -31,3 +31,7 @@ pnpm-debug.log*
 .gggame-test-results/
 playwright-report/
 .env.local
+
+# Local hosting metadata and analytics secrets
+.vercel/
+.env.*.local
