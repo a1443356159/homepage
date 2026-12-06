@@ -5,7 +5,7 @@ description: "A training-free framework that improves frozen flow-matching image
 date: 2026-08-29
 featured: true
 tags: ["Flow Matching", "DiT", "Inference-Time Compute"]
-image: "/images/looped-flow-matching/teaser_qualitative_efficiency.png"
+image: "/images/looped-flow-matching/teaser_qualitative_efficiency_20261202.webp"
 page: "/projects/looped-flow-matching"
 venue: "Accepted at AAAI 2027"
 arxiv: "https://arxiv.org/abs/2608.29160"
@@ -41,13 +41,13 @@ abstract: >-
   improves prompt alignment and image-quality metrics while offering useful
   quality–latency trade-offs.
 highlights:
-  - value: "+0.1220"
+  - value: "+0.1110"
     label: "GenEval"
-    detail: "0.4471 → 0.5691 on Scale-RAE DiT2.4B"
-  - value: "+0.0397"
+    detail: "0.4622 → 0.5732 with Dense Loop Guidance on DiT2.4B"
+  - value: "+0.0312"
     label: "DPG-Bench"
-    detail: "0.7656 → 0.8053 on Scale-RAE DiT2.4B"
-  - value: "39.6%"
+    detail: "0.7727 → 0.8039 with Dense Loop Guidance on DiT2.4B"
+  - value: "13.79%"
     label: "Lower latency"
     detail: "Sparse versus Dense Token Loop on DiT9.8B"
   - value: "0"
@@ -55,23 +55,37 @@ highlights:
     detail: "Weights, conditioning, autoencoder, and sampler stay frozen"
 results:
   - model: "Scale-RAE DiT2.4B"
-    method: "Dense Token Loop + Loop Guidance"
-    baselineGenEval: 0.4471
-    resultGenEval: 0.5691
-    baselineDpg: 0.7656
-    resultDpg: 0.8053
+    method: "Dense (g = 2.8)"
+    baselineGenEval: 0.4622
+    resultGenEval: 0.5732
+    baselineDpg: 0.7727
+    resultDpg: 0.8039
+    baselineTime: 1.2719
+    resultTime: 3.2343
   - model: "Scale-RAE DiT9.8B"
-    method: "Dense Token Loop + Loop Guidance"
+    method: "Dense (g = 6.0)"
     baselineGenEval: 0.5321
     resultGenEval: 0.6432
     baselineDpg: 0.8003
     resultDpg: 0.8264
-  - model: "RAEv2 SigLIP2-B"
-    method: "Dense Token Loop + Loop Guidance"
-    baselineGenEval: 0.3829
-    resultGenEval: 0.4532
-    baselineDpg: 0.7131
-    resultDpg: 0.7521
+    baselineTime: 1.5609
+    resultTime: 3.9644
+  - model: "RAEv2 SigLIP2-B proxy (615M)"
+    method: "Dense (g = 9.0)"
+    baselineGenEval: 0.3599
+    resultGenEval: 0.4384
+    baselineDpg: 0.7220
+    resultDpg: 0.7456
+    baselineTime: 0.8184
+    resultTime: 1.5187
+  - model: "RAEv2 SigLIP2-B proxy (615M)"
+    method: "Sparse (g = 6.0)"
+    baselineGenEval: 0.3599
+    resultGenEval: 0.4126
+    baselineDpg: 0.7220
+    resultDpg: 0.7394
+    baselineTime: 0.8184
+    resultTime: 1.6151
 paper: "https://arxiv.org/pdf/2608.29160"
 code: "https://github.com/a1443356159/looped-flow-matching"
 bibtex: |
@@ -88,7 +102,7 @@ bibtex: |
 
 ## Technical summary
 
-**Dense Token Loop** repeats the selected transformer-layer range for every
+**Dense Token Loop** repeats each selected transformer layer for every
 token. **Sparse Token Loop** repeats only a selected subset while reusing a
 cached complement residual, preserving full-token attention context with less
 repeated computation. **Sampling-Progress Gating** activates looping only over

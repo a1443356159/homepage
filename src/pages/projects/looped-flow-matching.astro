@@ -39,25 +39,25 @@ const mainResults = [
   {
     model: 'Scale-RAE DiT2.4B',
     rows: [
-      { method: 'w/o Loop', geneval: '0.4471', dpg: '0.7656', imagereward: '0.0994', time: '1.3054' },
-      { method: 'Dense Token Loop (Ours)', geneval: '0.5422', dpg: '0.8007', imagereward: '0.4816', time: '2.1812' },
-      { method: 'Sparse Token Loop (Ours)', geneval: '0.5082', dpg: '0.7893', imagereward: '0.2798', time: '1.6884' },
+      { method: 'w/o Loop', geneval: '0.4622', dpg: '0.7727', imagereward: '0.1649', time: '1.2719' },
+      { method: 'Dense Token Loop (Ours)', geneval: '0.5582', dpg: '0.8023', imagereward: '0.5182', time: '2.1331' },
+      { method: 'Sparse Token Loop (Ours)', geneval: '0.5426', dpg: '0.7981', imagereward: '0.4756', time: '1.9043' },
     ],
   },
   {
     model: 'Scale-RAE DiT9.8B',
     rows: [
-      { method: 'w/o Loop', geneval: '0.5321', dpg: '0.8003', imagereward: '0.4609', time: '1.6853' },
-      { method: 'Dense Token Loop (Ours)', geneval: '0.5977', dpg: '0.8178', imagereward: '0.7211', time: '4.0384' },
-      { method: 'Sparse Token Loop (Ours)', geneval: '0.5857', dpg: '0.8206', imagereward: '0.6365', time: '2.4410' },
+      { method: 'w/o Loop', geneval: '0.5321', dpg: '0.8003', imagereward: '0.4609', time: '1.5609' },
+      { method: 'Dense Token Loop (Ours)', geneval: '0.5977', dpg: '0.8178', imagereward: '0.7211', time: '2.6177' },
+      { method: 'Sparse Token Loop (Ours)', geneval: '0.5857', dpg: '0.8206', imagereward: '0.6365', time: '2.2566' },
     ],
   },
   {
-    model: 'RAEv2 SigLIP2-B (615M)',
+    model: 'RAEv2 SigLIP2-B proxy (615M)',
     rows: [
-      { method: 'w/o Loop', geneval: '0.3829', dpg: '0.7131', imagereward: '-0.3385', time: '0.8025' },
-      { method: 'Dense Token Loop (Ours)', geneval: '0.3795', dpg: '0.7226', imagereward: '-0.2538', time: '1.1023' },
-      { method: 'Sparse Token Loop (Ours)', geneval: '0.3815', dpg: '0.7152', imagereward: '-0.2931', time: '1.3572' },
+      { method: 'w/o Loop', geneval: '0.3599', dpg: '0.7220', imagereward: '-0.2635', time: '0.8184' },
+      { method: 'Dense Token Loop (Ours)', geneval: '0.3759', dpg: '0.7290', imagereward: '-0.1804', time: '1.1273' },
+      { method: 'Sparse Token Loop (Ours)', geneval: '0.3653', dpg: '0.7260', imagereward: '-0.2160', time: '1.2203' },
     ],
   },
 ];
@@ -134,14 +134,15 @@ const mainResults = [
 
     <figure class="mt-10">
       <img
-        src={img('teaser_qualitative_efficiency.png')}
+        src={data.image}
         alt="Qualitative comparisons and quality-efficiency plots for Dense Token Loop, Sparse Token Loop, and Loop Guidance"
         class="w-full rounded-xl border border-slate-200"
       />
       <figcaption class="mt-2 text-sm leading-relaxed text-slate-500">
         Left: matched samples without looping, with Dense Token Loop, and with Loop Guidance.
-        Right: internal looping improves GenEval and DPG-Bench more efficiently than adding
-        outer sampling steps.
+        Right: Scale-RAE DiT2.4B uses seed-42 scores and matched generation-call timings.
+        A 25-step Dense Token Loop over layers [12,19] improves both metrics over the
+        50-step baseline (49 Euler updates), taking 1.7189 versus 2.3401 s/image.
       </figcaption>
     </figure>
 
@@ -179,7 +180,7 @@ const mainResults = [
         />
         <figcaption class="mt-2 text-sm leading-relaxed text-slate-500">
           Sampling-Progress Gating controls when looping is active. Dense Token Loop repeats
-          the selected layer range for all tokens; Sparse Token Loop restricts repetition to
+          each selected layer for all tokens. Sparse Token Loop restricts repetition to
           selected tokens and reuses a cached complement residual. The outer sampler and all
           model weights remain unchanged.
         </figcaption>
@@ -189,7 +190,7 @@ const mainResults = [
         <div class="rounded-lg border border-slate-200 p-5">
           <h3 class="font-semibold text-slate-900">Dense and Sparse Token Loop</h3>
           <p class="mt-2 text-sm leading-relaxed text-slate-600">
-            Repeat a transformer-layer window for every token, or focus repeated computation
+            Repeat each layer in a transformer-layer window for every token, or focus repeated computation
             on a subset while retaining full-token attention context.
           </p>
         </div>
@@ -219,6 +220,14 @@ const mainResults = [
 
     <section class="mt-12">
       <h2 class="border-b border-slate-200 pb-2 text-xl font-semibold text-slate-900">Results</h2>
+      <p class="mt-4 text-sm leading-relaxed text-slate-600">
+        The tables follow the revised manuscript. Quality scores average seeds 42, 43, and
+        44 for DiT2.4B and the 615M proxy. DiT9.8B uses seed 42. GenEval uses GPU evaluation
+        for DiT2.4B and the proxy, and the original CPU evaluation for DiT9.8B.
+        Batch-1 generation-call time includes text forward passes and all denoising with
+        GPU synchronization. It excludes loading, tokenization, image decoding, and file writing.
+        Measurements use two H100s for DiT9.8B and one for each other model.
+      </p>
 
       <h3 class="mt-6 font-semibold text-slate-900">Direct looping across three RAE-based generators</h3>
       <div class="mt-3 overflow-x-auto rounded-lg border border-slate-200">
@@ -230,7 +239,7 @@ const mainResults = [
               <th class="px-3 py-2 text-right font-semibold">GenEval &uarr;</th>
               <th class="px-3 py-2 text-right font-semibold">DPG-Bench &uarr;</th>
               <th class="px-3 py-2 text-right font-semibold">ImageReward &uarr;</th>
-              <th class="px-3 py-2 text-right font-semibold">Time (s) &darr;</th>
+              <th class="px-3 py-2 text-right font-semibold">Time (s/image) &darr;</th>
             </tr>
           </thead>
           <tbody>
@@ -261,18 +270,21 @@ const mainResults = [
 
       <h3 class="mt-8 font-semibold text-slate-900">Loop Guidance improves both primary metrics</h3>
       <div class="mt-3 overflow-x-auto rounded-lg border border-slate-200">
-        <table class="w-full min-w-[680px] text-sm">
+        <table class="w-full min-w-[760px] text-sm">
           <thead>
             <tr class="bg-slate-50 text-slate-900">
               <th class="px-3 py-2 text-left font-semibold">Model</th>
+              <th class="px-3 py-2 text-left font-semibold">Loop Guidance</th>
               <th class="px-3 py-2 text-right font-semibold">GenEval</th>
               <th class="px-3 py-2 text-right font-semibold">DPG-Bench</th>
+              <th class="px-3 py-2 text-right font-semibold">Time (s/image)</th>
             </tr>
           </thead>
           <tbody>
             {data.results.map((result) => (
               <tr class="border-t border-slate-200">
                 <td class="px-3 py-2 font-medium text-slate-900">{result.model}</td>
+                <td class="px-3 py-2 text-slate-700">{result.method}</td>
                 <td class="px-3 py-2 text-right tabular-nums text-slate-600">
                   {result.baselineGenEval.toFixed(4)} <span class="text-indigo-500">→</span>{' '}
                   <strong class="text-slate-900">{result.resultGenEval.toFixed(4)}</strong>
@@ -281,18 +293,18 @@ const mainResults = [
                   {result.baselineDpg.toFixed(4)} <span class="text-indigo-500">→</span>{' '}
                   <strong class="text-slate-900">{result.resultDpg.toFixed(4)}</strong>
                 </td>
+                <td class="px-3 py-2 text-right tabular-nums text-slate-600">
+                  {result.baselineTime?.toFixed(4)} <span class="text-indigo-500">→</span>{' '}
+                  <strong class="text-slate-900">{result.resultTime?.toFixed(4)}</strong>
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p class="mt-2 text-xs text-slate-500">Each metric reports the no-loop baseline followed by the loop-guided result.</p>
-
-      <p class="mt-5 leading-relaxed text-slate-700">
-        Internal compute also improves the quality–latency trade-off: a 25-step Dense Token
-        Loop reaches 0.5422 GenEval and 0.8007 DPG-Bench in 2.1812 seconds, outperforming
-        the 50-step no-loop baseline (0.4742 and 0.7738) while remaining faster than its
-        2.4032-second runtime.
+      <p class="mt-2 text-xs text-slate-500">
+        Each cell shows the no-loop baseline followed by the loop-guided result.
+        Loop Guidance times include both prediction paths.
       </p>
     </section>
 

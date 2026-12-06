@@ -33,6 +33,8 @@ const projects = defineCollection({
       resultGenEval: z.number(),
       baselineDpg: z.number(),
       resultDpg: z.number(),
+      baselineTime: z.number().optional(),
+      resultTime: z.number().optional(),
     })).default([]),
     paper: z.string().optional(),
     code: z.string().optional(),
