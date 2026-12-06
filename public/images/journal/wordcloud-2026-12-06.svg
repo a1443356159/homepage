@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" width="760" height="350" role="img" aria-labelledby="title desc">
+  <title id="title">Journal themes, November 30 to December 6, 2026</title>
+  <desc id="desc">AAAI 2027 is the largest topic. Jiang’an and On-device AI are secondary, followed by first paper, lab rotations, speculative decoding, spoken English, and first bouquet. Sizes reflect editorial emphasis, not exact word counts.</desc>
+  <rect x="1" y="1" width="758" height="348" rx="22" fill="#f6f8f4" stroke="#a8b9af" stroke-width="2"/>
+  <g font-family="system-ui, 'DejaVu Sans', sans-serif" text-anchor="middle">
+    <text x="380" y="47" fill="#365650" font-size="25" font-weight="650">NOV 30–DEC 6, 2026</text>
+    <text x="380" y="143" fill="#142a35" font-size="90" font-weight="800">AAAI 2027</text>
+    <text x="208" y="213" fill="#115e59" font-size="53" font-weight="740">Jiang’an</text>
+    <text x="530" y="213" fill="#1e4860" font-size="49" font-weight="720">On-device AI</text>
+    <text x="155" y="269" fill="#714526" font-size="25" font-weight="650">First paper</text>
+    <text x="370" y="269" fill="#43544d" font-size="25" font-weight="650">Lab rotations</text>
+    <text x="612" y="269" fill="#59446d" font-size="25" font-weight="650">Spoken English</text>
+    <text x="231" y="314" fill="#2f5263" font-size="27" font-weight="600">Speculative decoding</text>
+    <text x="558" y="314" fill="#76455b" font-size="27" font-weight="600">First bouquet</text>
+  </g>
+</svg>
