@@ -23,16 +23,13 @@ const honors = [
     <div>
       <h1 class="text-3xl font-bold text-slate-900">Yuanyi Yan</h1>
       <p class="mt-2 text-slate-600">
-        Undergraduate student, School of Computer Science and Technology,<br />
+        Turing Class undergraduate, School of Computer Science and Technology,<br />
         Huazhong University of Science and Technology (HUST)
       </p>
       <p class="mt-3 text-slate-700">
-        I work on <span class="text-indigo-600 font-medium">generative models</span>,
-        <span class="text-indigo-600 font-medium">flow matching</span>,
-        <span class="text-indigo-600 font-medium">embodied AI</span>, and
-        <span class="text-indigo-600 font-medium">AI systems</span> —
-        recently focusing on training-free test-time compute for flow-matching generators
-        and robotic-arm agent pipelines.
+        I’m interested in <span class="text-indigo-600 font-medium">generative models</span>
+        and <span class="text-indigo-600 font-medium">AI systems</span>. My current work explores
+        efficient on-device inference for Loop Transformers.
       </p>
       <div class="mt-4 flex flex-wrap gap-3 text-sm">
         <a href="https://github.com/a1443356159" target="_blank" rel="noopener"
@@ -50,16 +47,14 @@ const honors = [
     <h2 class="text-xl font-semibold text-slate-900 border-b border-slate-200 pb-2">About</h2>
     <div class="mt-4 space-y-4 text-slate-700 leading-relaxed">
       <p>
-        I’m an undergraduate in the Turing Class at the School of Computer Science and
-        Technology, Huazhong University of Science and Technology (HUST). I’m interested
-        in both generative models and the systems that run them.
+        In my <a href="/projects/looped-flow-matching" class="text-indigo-600 hover:underline">work on flow-matching image generation</a>,
+        I studied how repeating selected Transformer layers can improve image quality without
+        changing the model’s weights or sampler.
       </p>
       <p>
-        My first-author paper, <a href="/projects/looped-flow-matching" class="text-indigo-600 hover:underline">Training-Free Hidden-State Refinement for Flow-Matching Image Generators</a>,
-        was accepted to the AAAI 2027 Main Technical Track. In that work, we repeated selected
-        Transformer layers inside a frozen image generator to improve generation quality
-        without retraining. In a separate project, I’m exploring how to run Loop Transformers
-        efficiently on devices with limited memory and bandwidth.
+        I’m now exploring how to run Loop Transformers on devices with limited memory and
+        bandwidth. One question I’m working on is how much computation and cached state can
+        be reused across iterations without sacrificing output quality.
       </p>
     </div>
   </section>
