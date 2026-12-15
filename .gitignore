@@ -35,3 +35,6 @@ playwright-report/
 # Local hosting metadata and analytics secrets
 .vercel/
 .env.*.local
+
+# Generated from the LoopFM video source parts
+/public/videos/loopfm-explainer-en.mp4

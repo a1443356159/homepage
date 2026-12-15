@@ -123,6 +123,9 @@ const mainResults = [
             Code
           </a>
         )}
+        <a href="#video" class="rounded-md border border-slate-300 px-4 py-2 text-slate-700 hover:border-indigo-600 hover:text-indigo-600">
+          Video
+        </a>
         <a
           href="#citation"
           class="rounded-md border border-slate-300 px-4 py-2 text-slate-700 hover:border-indigo-600 hover:text-indigo-600"
@@ -152,6 +155,24 @@ const mainResults = [
         <p class="mt-3 leading-relaxed text-slate-700">{data.abstract}</p>
       </section>
     )}
+
+    <section id="video" class="mt-12 scroll-mt-6" aria-labelledby="video-heading">
+      <h2 id="video-heading" class="border-b border-slate-200 pb-2 text-xl font-semibold text-slate-900">Video Overview</h2>
+      <p class="mt-3 text-sm text-slate-600">An English walkthrough of LoopFM, with on-screen captions (8:20).</p>
+      <video
+        class="mt-4 aspect-video w-full rounded-xl border border-slate-200 bg-black"
+        width="1920"
+        height="1080"
+        controls
+        playsinline
+        preload="none"
+        poster={img('video-poster.jpg')}
+        aria-labelledby="video-heading"
+      >
+        <source src="/videos/loopfm-explainer-en.mp4" type="video/mp4" />
+        <p><a href="/videos/loopfm-explainer-en.mp4">Open the MP4 video</a>.</p>
+      </video>
+    </section>
 
     {data.highlights.length > 0 && (
       <section class="mt-12">
